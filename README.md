@@ -1,6 +1,12 @@
-# itlwm-airdrop-9560
+# Intel AC 9560 · AirDrop for macOS Sequoia
 
-Experimental native macOS Wi-Fi and bidirectional AirDrop for Intel Wireless-AC 9560. This project builds on [Eric-AirportItlwm](https://github.com/Ersiter/Eric-AirportItlwm) and its upstream itlwm lineage.
+**Experimental native Wi-Fi and two-way AirDrop on the Intel Wireless-AC 9560.**
+
+[Check the tested hardware](#hardware-tested) · [Choose a download](#downloads) · [Review checksums](artifacts/SHA256SUMS) · [Read build details](docs/build.md)
+
+> **One tested setup, not broad compatibility.** Both directions of AirDrop worked with an iPhone on an Acer Swift 5 SF514-53T running macOS Sequoia 15.8.3. The detailed scope and observed transfer rate are below. These are experimental kernel components, not a generic macOS Wi-Fi package.
+
+Built on [Eric-AirportItlwm](https://github.com/Ersiter/Eric-AirportItlwm) and its upstream itlwm lineage.
 
 ## Hardware tested
 
