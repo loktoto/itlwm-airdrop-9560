@@ -61,4 +61,4 @@ Please include the adapter PCI ID, macOS build, OpenCore version, driver build, 
 
 ## Credits and license
 
-Based on Eric-AirportItlwm, itself descended from itlwm and related community projects. The Wi-Fi source is GPL-2.0 as provided upstream. Intel firmware is distributed under its [separate firmware license](source/iwlwifi-firmware-license). The Bluetooth companion source and its licenses are included in its source archive. Apple, AirDrop and Intel are names of their respective owners.
+Based on Eric-AirportItlwm, itself descended from itlwm and related community projects. The Wi-Fi source uses [GNU GPL version 2](LICENSE) as provided upstream. Intel firmware is distributed under its [separate firmware license](source/iwlwifi-firmware-license). The Bluetooth companion source and its licenses are included in its source archive. Apple, AirDrop and Intel are names of their respective owners.
