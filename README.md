@@ -31,6 +31,14 @@ This is experimental kernel and wireless firmware code. Keep a bootable backup a
 
 The kexts have local ad hoc signatures. Verify downloads with `cd artifacts && shasum -a 256 -c SHA256SUMS`.
 
+## What each verification proves
+
+| Question | Evidence to use |
+| --- | --- |
+| Did I receive the intended file? | Compare the SHA-256 of the exact downloaded ZIP with its row in the [manifest](artifacts/SHA256SUMS). Do not substitute a similarly named full-firmware, queue or station-order ZIP for the AC 9560-only build. Stop if the hash does not match. |
+| Is the artifact vendor-signed? | No. The provided kexts use local ad hoc signatures. A matching checksum checks file identity against the manifest, not Apple approval or general compatibility. |
+| Does it work on my setup? | The recorded result applies to the IDs and build above. A clean verification on another device must separately record Wi-Fi, Bluetooth and both AirDrop directions; an unrun check stays unverified. |
+
 ## OpenCore installation
 
 1. Back up your existing EFI and prepare a bootable USB test configuration.
