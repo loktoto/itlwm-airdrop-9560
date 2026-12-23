@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Xcode / build products (see "Build" in README.md)
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# Object files and linker output
+*.o
+*.obj
+
+# Local notes / scratch
+*.log

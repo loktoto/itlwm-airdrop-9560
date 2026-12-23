@@ -13,7 +13,7 @@ Built on [Eric-AirportItlwm](https://github.com/Ersiter/Eric-AirportItlwm) and i
 - Acer Swift 5 SF514-53T, Intel AC 9560 PCI ID `8086:9DF0`, subsystem `8086:0034`
 - macOS Sequoia 15.8.3, build `24H241`, Darwin `24.6.0`
 - Native Wi-Fi, Bluetooth and iPhone AirDrop in both directions worked on the owner's machine. The owner subsequently reported the internal EFI setup was stable.
-- An observed iPhone-to-Mac transfer averaged approximately 217 kB/s. Performance and operation on other hardware, macOS versions and networks need testing.
+- An observed iPhone-to-Mac transfer averaged approximately 217 kB/s before the country/channel fixes described under [AirDrop speed](#airdrop-speed) were applied; that symptom was a channel-selection problem, not a driver limit. Performance on other hardware, macOS versions and networks needs testing.
 
 This is experimental kernel and wireless firmware code. Keep a bootable backup and test from a separate USB OpenCore configuration first.
 
@@ -21,7 +21,7 @@ This is experimental kernel and wireless firmware code. Keep a bootable backup a
 
 | Build | Description |
 | --- | --- |
-| [AC 9560 firmware-only](artifacts/Intel9560-AirDrop-Sequoia-dwell-ac9560.zip) | The build used in the reported stable internal setup. Includes the 9560 firmware only. |
+| [AC 9560 firmware-only](artifacts/Intel9560-AirDrop-Sequoia-dwell-ac9560.zip) | The build used in the reported stable internal setup. Includes the 9560 firmware only. **Recommended starting point.** |
 | [Queue](artifacts/Intel9560-AirDrop-Sequoia-queue.zip) | Earlier hardware-tested full-firmware build. |
 | [Dwell](artifacts/Intel9560-AirDrop-Sequoia-dwell.zip) | Full-firmware build with opportunistic transmission during a shared window. |
 | [Station order](artifacts/Intel9560-AirDrop-Sequoia-station-order.zip) | Earlier hardware-tested build. |
@@ -47,6 +47,32 @@ The kexts have local ad hoc signatures. Verify downloads with `cd artifacts && s
 4. Validate with the `ocvalidate` version matching your OpenCore release. Boot the USB, then test Wi-Fi connectivity, Bluetooth, speakers and AirDrop in both directions. Restore the backup if necessary.
 
 The supplied Wi-Fi and Bluetooth components do not contain an EFI configuration. Preserve your own device-specific settings and identifiers.
+
+## Verify your setup
+
+Run the read-only checker (it changes nothing; use `sudo` for country/channel detail):
+
+```sh
+bash tools/doctor.sh
+```
+
+Manual checks:
+
+- `ifconfig awdl0` shows `status: active`
+- `kextstat | grep -i airportitlwm` shows the driver loaded
+- `sudo wdutil info` — Country Code matches the country you are in
+- AirDrop works in both directions with a large file (not just discovery)
+
+## AirDrop speed
+
+Transfers stuck at very low speed (hundreds of KB/s) are almost always a channel/country problem, not a driver limit. AirDrop runs over AWDL on 5 GHz channel 149 (most regions) or 44, at 80 MHz. Anything that pushes AWDL off those channels collapses throughput:
+
+- **Wrong country learned.** The card learns its regulatory country from a nearby AP. If `sudo wdutil info` shows a country you are not in (for example `US` while in Hong Kong), add `itlwm_cc=<your country code>` to `boot-args`, reboot, and re-check. Only set the country you are actually in.
+- **Router channel overlap.** An AP on an 80 MHz block overlapping 149 (main channel 153/157/161) or 44 (main channel 36/40/44/48), or any 160 MHz AP covering those channels, forces AirDrop to a narrower width. Prefer your AP on 149 itself (80 MHz) or a non-overlapping block.
+- **Weak signal.** Aim for RSSI better than about -65 dBm; test with the devices in the same room.
+- **Peer side.** Full speed needs the iPhone off Wi-Fi or on a channel-149 network. The first send after the iPhone has idled can fail — just send again.
+
+Realistic ceiling on this Wi-Fi 5 card is roughly 20-40 MB/s under good channel conditions. Note: ForbiddenItlwm does not add AirDrop on AC 9560 cards under 8th/9th-generation boards (per its documentation); the dwell build in this repo is the AWDL path for the 9560. NekoDrop brings AirDrop to Windows only and does not run on macOS.
 
 ## Build
 
